@@ -15,8 +15,8 @@ class Settings(BaseSettings):
     google_api_key: str = ""
 
     # Model for all agents — gemini-2.0-flash has 1,500 free req/day.
-    model_name: str = "gemini-3.6-flash"
-    market_model_name: str = "gemini-3.6-flash"
+    model_name: str = "gemini-2.0-flash"
+    market_model_name: str = "gemini-2.0-flash"
 
     environment: Literal["development", "staging", "production"] = "development"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
