@@ -1,5 +1,10 @@
 # Financial Advisor AI 🚀
 
+![Python Version](https://img.shields.io/badge/python-3.10%2B-blue.svg)
+![Framework](https://img.shields.io/badge/Framework-Google%20ADK-green.svg)
+![Model](https://img.shields.io/badge/AI%20Model-Gemini%203.6%20Flash-orange.svg)
+![License](https://img.shields.io/badge/license-MIT-purple.svg)
+
 A multi-agent AI financial advisor built with the **Google Agent Development Kit (ADK)** and powered by **Google Gemini** models.
 
 The system uses a hierarchical agent architecture where a root routing agent delegates queries to specialized sub-agents based on the user's intent.
