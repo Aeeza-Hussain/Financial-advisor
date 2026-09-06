@@ -50,8 +50,9 @@ htmlcov/
 .nox/
 .tox/
 
-# Google ADK caches
+# Google ADK caches & scratch scripts
 .adk/
+scratch/
 
 # OS generated files
 .DS_Store
