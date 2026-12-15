@@ -46,6 +46,7 @@ financial_advisor/
 ├── tests/                      # Unit test suite
 │   ├── __init__.py
 │   └── test_services.py       # Pure logic unit tests (9 tests passing)
+├── app.py                      # Streamlit chat UI for testing the agent
 ├── .env.example                # Template environment variable configuration
 ├── .gitignore                 # Git ignore configuration
 ├── pytest.ini                 # Pytest configuration
@@ -101,9 +102,14 @@ financial_advisor/
 
 ## 💻 Running the Application
 
-This project uses the **Google ADK CLI**. Run these commands from the root project directory:
+You can test and interact with the agent using the **Streamlit UI** or the **Google ADK CLI** from the root project directory:
 
-- **Run Web Interface (Interactive UI):**
+- **Run Streamlit UI (Recommended for local testing):**
+  ```bash
+  streamlit run app.py
+  ```
+
+- **Run ADK Web Interface:**
   ```bash
   adk web
   ```
