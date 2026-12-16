@@ -190,6 +190,7 @@ def main() -> None:
             st.warning("Set GOOGLE_API_KEY in .env or above to chat.", icon="⚠️")
 
         show_trace = st.toggle("Show agent & tool trace", value=True)
+        st.caption(f"Model: `{settings.model_name}` · Messages: {len(st.session_state.messages)}")
 
         st.divider()
         st.subheader("Quick Test Prompts")
@@ -202,6 +203,8 @@ def main() -> None:
         if st.button("🗑️ Clear Conversation", use_container_width=True):
             _reset_conversation()
             st.rerun()
+
+        st.caption("For informational purposes only — not licensed financial advice.")
 
     st.header("Financial Advisor Chat")
     st.caption(
