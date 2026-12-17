@@ -61,6 +61,15 @@ def _reset_conversation() -> None:
     st.session_state.adk_session_created = False
 
 
+def _format_chat_markdown(messages: list[dict[str, Any]]) -> str:
+    """Format chat history as a downloadable Markdown transcript."""
+    lines = ["# Financial Advisor Chat Transcript\n"]
+    for msg in messages:
+        role = "User" if msg["role"] == "user" else "Financial Advisor"
+        lines.append(f"## {role}\n\n{msg['content']}\n")
+    return "\n".join(lines)
+
+
 async def _ensure_adk_session(runner: InMemoryRunner, session_id: str) -> None:
     """Create the ADK in-memory session if it does not exist yet."""
     if not st.session_state.get("adk_session_created", False):
@@ -200,6 +209,14 @@ def main() -> None:
                 selected_prompt = prompt_text
 
         st.divider()
+        st.download_button(
+            "⬇️ Export Chat (.md)",
+            data=_format_chat_markdown(st.session_state.messages),
+            file_name="financial_advisor_chat.md",
+            mime="text/markdown",
+            use_container_width=True,
+            disabled=not st.session_state.messages,
+        )
         if st.button("🗑️ Clear Conversation", use_container_width=True):
             _reset_conversation()
             st.rerun()
