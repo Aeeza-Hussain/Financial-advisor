@@ -229,6 +229,14 @@ def main() -> None:
         "cash flow forecasts, or live market news."
     )
 
+    # Show welcome hint when conversation is empty
+    if not st.session_state.messages and not selected_prompt:
+        st.info(
+            "👋 Welcome! Ask a financial question below or pick a **Quick Test Prompt** "
+            "from the sidebar to test budgeting, debt payoff, savings goals, cash flow "
+            "forecasting, or live market insights."
+        )
+
     # Render chat history
     for msg in st.session_state.messages:
         with st.chat_message(msg["role"]):
